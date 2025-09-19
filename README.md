@@ -184,3 +184,126 @@ Full configuration options with all possible settings:
 
 This project is for educational purposes only. Use of automated systems to bypass CAPTCHAs may violate terms of service of some websites. Always ensure you have permission to use automated solutions on target websites.
 
+---
+
+# Python Version
+
+This project also includes a full-featured Python version of the solver, which uses `playwright` for browser automation and provides an async API.
+
+## Python Version Installation
+
+1.  Ensure you have Python 3.8+ installed.
+2.  Install the library directly from the git repository:
+
+```bash
+pip install git+https://github.com/njraladdin/recaptcha-v2-solver.git#egg=recaptcha-v2-solver-python&subdirectory=recaptcha_v2_solver_python
+```
+
+3. Install Playwright's browser dependencies:
+```bash
+playwright install --with-deps
+```
+
+## Python Version Basic Usage Examples
+
+The Python version provides a unified `Solver` class. You can import it and use the desired method.
+
+### Audio Method (wit.ai)
+```python
+import asyncio
+from recaptcha_v2_solver_python import Solver
+
+async def main():
+    """
+    Example of using the audio solver.
+    """
+    api_keys = {
+        'wit': 'YOUR_WIT_AI_KEY'  # IMPORTANT: Replace with your actual wit.ai API key
+    }
+
+    # Optional: configure browser options
+    browser_options = {'headless': True}
+
+    solver = Solver(api_keys=api_keys, browser_options=browser_options)
+
+    try:
+        print("Attempting to solve reCAPTCHA with audio...")
+        is_solved = await solver.solve_with_audio(url="https://www.google.com/recaptcha/api2/demo")
+
+        if is_solved:
+            print("reCAPTCHA solved successfully!")
+        else:
+            print("Failed to solve reCAPTCHA.")
+
+    except Exception as e:
+        print(f"An error occurred: {e}")
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
+
+### Visual Method (Gemini)
+```python
+import asyncio
+from recaptcha_v2_solver_python import Solver
+
+async def main():
+    """
+    Example of using the visual (Gemini) solver.
+    """
+    api_keys = {
+        'gemini': 'YOUR_GEMINI_API_KEY'  # IMPORTANT: Replace with your actual Gemini API key
+    }
+
+    # Optional: configure browser options
+    browser_options = {'headless': True}
+
+    solver = Solver(api_keys=api_keys, browser_options=browser_options)
+
+    try:
+        print("Attempting to solve reCAPTCHA with visual method...")
+        is_solved = await solver.solve_with_visual(url="https://www.google.com/recaptcha/api2/demo")
+
+        if is_solved:
+            print("reCAPTCHA solved successfully!")
+        else:
+            print("Failed to solve reCAPTCHA.")
+
+    except Exception as e:
+        print(f"An error occurred: {e}")
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
+
+### 2Captcha Method
+```python
+import asyncio
+from recaptcha_v2_solver_python import Solver
+
+async def main():
+    """
+    Example of using the 2Captcha solver.
+    """
+    api_keys = {
+        '2captcha': 'YOUR_2CAPTCHA_API_KEY'  # IMPORTANT: Replace with your actual 2Captcha API key
+    }
+
+    # Optional: configure browser options
+    browser_options = {'headless': True}
+
+    solver = Solver(api_keys=api_keys, browser_options=browser_options)
+
+    try:
+        print("Attempting to solve reCAPTCHA with 2Captcha...")
+        token = await solver.solve_with_2captcha(url="https://www.google.com/recaptcha/api2/demo")
+
+        print(f"Successfully got g-recaptcha-response token: {token}")
+        # Here you would typically take the token and submit the form it belongs to.
+
+    except Exception as e:
+        print(f"An error occurred: {e}")
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```

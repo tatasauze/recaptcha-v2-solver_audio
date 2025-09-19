@@ -1,0 +1,15 @@
+README.md
+pyproject.toml
+recaptcha_v2_solver_python/__init__.py
+recaptcha_v2_solver_python/audio_solver.py
+recaptcha_v2_solver_python/browser_handler.py
+recaptcha_v2_solver_python/captcha_2_handler.py
+recaptcha_v2_solver_python/gemini_handler.py
+recaptcha_v2_solver_python/solver.py
+recaptcha_v2_solver_python/visual_solver.py
+recaptcha_v2_solver_python/wit_handler.py
+recaptcha_v2_solver_python.egg-info/PKG-INFO
+recaptcha_v2_solver_python.egg-info/SOURCES.txt
+recaptcha_v2_solver_python.egg-info/dependency_links.txt
+recaptcha_v2_solver_python.egg-info/requires.txt
+recaptcha_v2_solver_python.egg-info/top_level.txt

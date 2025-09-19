@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "recaptcha-v2-solver-python"
+version = "0.1.0"
+description = "A Python library to solve Google ReCaptcha v2 challenges using different approaches."
+readme = "README.md"
+requires-python = ">=3.8"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "playwright",
+    "httpx",
+    "google-generativeai",
+    "loguru",
+]
+
+[project.urls]
+Homepage = "https://github.com/njraladdin/recaptcha-v2-solver"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["recaptcha_v2_solver_python*"]
+exclude = ["examples", "examples_python", "media", "utils"]
